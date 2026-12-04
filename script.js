@@ -15,4 +15,8 @@ function tick(){
 }
 let t=false;addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{tick();t=false})}},{passive:true});
 addEventListener('resize',tick);tick();
+const targets=[...$('.big'),...$('.float'),...$('.cols article'),...$('.panel'),...$('.outro>*:not(.rings)'),...$('.hero-cta')];
+targets.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--d',(el.matches('.cols article')?[...el.parentNode.children].indexOf(el)*.15:0)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+targets.forEach(el=>io.observe(el));
 })();
