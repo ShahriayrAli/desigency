@@ -14,10 +14,16 @@ const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(3,5,4);scene.add
 const rim=new THREE.DirectionalLight(0xa78bfa,2);rim.position.set(-4,2,-3);scene.add(rim);
 const pivot=new THREE.Group();scene.add(pivot);
 const screenTex=new THREE.TextureLoader().load(SCREEN_URL,t=>{
-  t.colorSpace=THREE.SRGBColorSpace;
+  const W=1600,H=1000,c=document.createElement('canvas');
+  c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  g.fillStyle='#0d0d12';g.fillRect(0,0,W,H);
   const ia=t.image.width/t.image.height;
-  if(ia>SCREEN_ASPECT){const s=SCREEN_ASPECT/ia;t.repeat.set(s,1);t.offset.set((1-s)/2,0)}
-  else{const s=ia/SCREEN_ASPECT;t.repeat.set(1,s);t.offset.set(0,(1-s)/2)}
+  const w=ia>W/H?W:H*ia,h=ia>W/H?W/ia:H;
+  g.drawImage(t.image,(W-w)/2,(H-h)/2,w,h);
+  t.image=c;
+  t.colorSpace=THREE.SRGBColorSpace;
+  t.needsUpdate=true;
 });
 function resize(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
